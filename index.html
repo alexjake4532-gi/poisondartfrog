@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poison Dart Frog Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #171717; /* neutral-900 */
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ef4444; /* red-500 */
+            float: left;
+            margin-right: 0.75rem;
+            line-height: 1;
+        }
+
+        .tab-button.active {
+            border-color: #ef4444;
+            background-color: rgba(239, 68, 68, 0.1);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+        }
+
+        .content-pane {
+            display: none;
+        }
+
+        .content-pane.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-neutral-100 p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 text-center">
+            <div class="inline-block px-3 py-1 bg-red-500/10 border border-red-500/20 rounded-full text-red-400 text-xs font-bold uppercase tracking-widest mb-4">
+                Living Jewels of the Jungle
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-red-500 mb-4 tracking-tight">
+                POISON DART FROG
+            </h1>
+            <p class="text-xl text-neutral-400 max-w-2xl mx-auto italic">
+                "Brilliance as a weapon: the rainforest's most beautiful and deadly secret."
+            </p>
+        </header>
+
+        <!-- Geographic Range Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="globe" class="text-blue-500"></i>
+                Global Distribution & Habitat
+            </h2>
+            <div class="bg-neutral-800/30 p-8 rounded-3xl border border-neutral-800 relative overflow-hidden">
+                <div class="absolute top-[-20px] left-[-20px] opacity-5 pointer-events-none text-neutral-100">
+                    <i data-lucide="map-pin" style="width: 200px; height: 200px;"></i>
+                </div>
+                <p class="text-lg leading-relaxed text-neutral-300 relative z-10 drop-cap">
+                    The vibrant Poison Dart Frog is an icon of the Western Hemisphere's tropics, spanning a wide geographic range from the humid lowlands of 
+                    <strong class="text-neutral-100"> Nicaragua and Costa Rica</strong> down through the dense, rain-soaked jungles of <strong class="text-neutral-100">Panama and Colombia</strong>. 
+                    They are perhaps most legendary in the <strong class="text-neutral-100">Chocó region</strong> of the Pacific coast, home to the most toxic species on the planet. 
+                    Their territory continues deep into the <strong class="text-neutral-100">Amazon Basin</strong>, touching <strong class="text-neutral-100">Brazil, Ecuador, Peru, and Bolivia</strong>, as 
+                    well as the isolated savanna 'islands' of <strong class="text-neutral-100">Suriname and Guyana</strong>. Unlike many of their amphibian cousins, these frogs 
+                    are almost entirely diurnal, meaning they are active during the day. They thrive in leaf litter on the forest floor, though they frequently 
+                    ascend into the mid-canopy during the breeding season. Their survival is tethered to high humidity and the presence of 
+                    <strong class="text-neutral-100"> bromeliads and heavy foliage</strong>, which provide both the insect-rich diet they need to maintain their toxicity and the 
+                    micro-habitats required to raise their young away from the dangers of larger forest predators.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Tabs Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <!-- Tab Toxicity -->
+            <button onclick="switchTab('toxicity')" id="tab-toxicity" class="tab-button active p-6 rounded-2xl border-2 border-neutral-800 bg-neutral-800/50 hover:border-neutral-600 transition-all duration-300 text-left flex flex-col gap-3">
+                <div class="p-2 bg-neutral-900 rounded-lg w-fit">
+                    <i data-lucide="skull" class="text-red-400"></i>
+                </div>
+                <h3 class="font-bold text-lg">Chemical Warfare</h3>
+                <p class="text-sm text-neutral-400 line-clamp-2">
+                    Secreted lipophilic alkaloid toxins as a passive defense.
+                </p>
+            </button>
+
+            <!-- Tab Parenting -->
+            <button onclick="switchTab('parenting')" id="tab-parenting" class="tab-button p-6 rounded-2xl border-2 border-neutral-800 bg-neutral-800/50 hover:border-neutral-600 transition-all duration-300 text-left flex flex-col gap-3">
+                <div class="p-2 bg-neutral-900 rounded-lg w-fit">
+                    <i data-lucide="heart" class="text-pink-400"></i>
+                </div>
+                <h3 class="font-bold text-lg">Canopy Nurseries</h3>
+                <p class="text-sm text-neutral-400 line-clamp-2">
+                    Intense parental care and bromeliad pools.
+                </p>
+            </button>
+
+            <!-- Tab Aposematism -->
+            <button onclick="switchTab('aposematism')" id="tab-aposematism" class="tab-button p-6 rounded-2xl border-2 border-neutral-800 bg-neutral-800/50 hover:border-neutral-600 transition-all duration-300 text-left flex flex-col gap-3">
+                <div class="p-2 bg-neutral-900 rounded-lg w-fit">
+                    <i data-lucide="flame" class="text-orange-400"></i>
+                </div>
+                <h3 class="font-bold text-lg">Warning Colors</h3>
+                <p class="text-sm text-neutral-400 line-clamp-2">
+                    Neon colors that signal danger to predators.
+                </p>
+            </button>
+        </div>
+
+        <!-- Detail Display Area -->
+        <div class="bg-neutral-800/40 rounded-3xl p-8 border border-neutral-700/50 mb-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10">
+                <i data-lucide="info" style="width: 120px; height: 120px;"></i>
+            </div>
+            <div id="content-toxicity" class="content-pane active relative z-10">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-red-100">
+                    <i data-lucide="zap" class="text-amber-400"></i>
+                    Scientific Breakdown: Toxicity
+                </h2>
+                <p class="text-lg leading-relaxed text-neutral-300 mb-6">
+                    These frogs secrete lipophilic alkaloid toxins through their skin. Unlike venom, which is injected, this poison is a passive defense. One touch can lead to paralysis or heart failure in predators. Interestingly, they don't produce the poison themselves—they sequester it from their diet of specialized ants and mites.
+                </p>
+                <div class="bg-neutral-900/80 p-5 rounded-xl border-l-4 border-red-500 shadow-inner">
+                    <span class="text-red-400 font-bold uppercase text-xs tracking-widest block mb-1">Critical Fact</span>
+                    <p class="text-neutral-200">In captivity, these frogs lose their toxicity completely because they aren't eating the specific wild insects that provide the chemical building blocks!</p>
+                </div>
+            </div>
+
+            <div id="content-parenting" class="content-pane relative z-10">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-red-100">
+                    <i data-lucide="zap" class="text-amber-400"></i>
+                    Scientific Breakdown: Parenting
+                </h2>
+                <p class="text-lg leading-relaxed text-neutral-300 mb-6">
+                    Parental care is intense. After eggs hatch, parents carry the tiny tadpoles on their backs, climbing high into the rainforest canopy. They deposit each tadpole into a separate 'pool' inside a bromeliad plant. The mother returns regularly to lay 'trophic eggs'—sterile eggs meant solely as food for the growing larvae.
+                </p>
+                <div class="bg-neutral-900/80 p-5 rounded-xl border-l-4 border-red-500 shadow-inner">
+                    <span class="text-red-400 font-bold uppercase text-xs tracking-widest block mb-1">Critical Fact</span>
+                    <p class="text-neutral-200">The Strawberry Poison Dart Frog mother can climb over 50 feet vertically with a tadpole on her back!</p>
+                </div>
+            </div>
+
+            <div id="content-aposematism" class="content-pane relative z-10">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-red-100">
+                    <i data-lucide="zap" class="text-amber-400"></i>
+                    Scientific Breakdown: Aposematism
+                </h2>
+                <p class="text-lg leading-relaxed text-neutral-300 mb-6">
+                    This is called aposematism: the use of bright colors to signal 'danger' or 'unpalatability' to predators. While most rainforest creatures try to hide, Poison Dart Frogs are bold and active during the day. Their neon reds, yellows, and blues are highly visible, teaching predators to avoid them after just one bad experience.
+                </p>
+                <div class="bg-neutral-900/80 p-5 rounded-xl border-l-4 border-red-500 shadow-inner">
+                    <span class="text-red-400 font-bold uppercase text-xs tracking-widest block mb-1">Critical Fact</span>
+                    <p class="text-neutral-200">Juvenile frogs often start with duller colors, only gaining their high-contrast 'warning suit' as they reach maturity and build up toxin levels.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bio-Secrets Grid -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-amber-400"></i>
+                Bio-Secrets
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 bg-neutral-800/20 border border-neutral-800 rounded-2xl hover:border-neutral-700 transition-colors">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="flask-conical" class="text-amber-400" size="20"></i>
+                        <h4 class="font-bold text-sm text-neutral-100">Dietary Alchemy</h4>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        They eat toxic formicine ants and melyrid beetles, chemically altering compounds in their liver before secretion.
+                    </p>
+                </div>
+                <div class="p-5 bg-neutral-800/20 border border-neutral-800 rounded-2xl hover:border-neutral-700 transition-colors">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="sparkles" class="text-blue-400" size="20"></i>
+                        <h4 class="font-bold text-sm text-neutral-100">Medical Miracles</h4>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Some species contain Epibatidine, a painkiller 200 times more potent than morphine, though currently too toxic for use.
+                    </p>
+                </div>
+                <div class="p-5 bg-neutral-800/20 border border-neutral-800 rounded-2xl hover:border-neutral-700 transition-colors">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="droplets" class="text-cyan-400" size="20"></i>
+                        <h4 class="font-bold text-sm text-neutral-100">Permeable Shield</h4>
+                    </div>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        Highly porous skin allows breathing and drinking, but makes them extremely vulnerable to pollution.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Species List -->
+        <section>
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="eye" class="text-red-400"></i>
+                Top Species
+            </h2>
+            <div class="space-y-4">
+                <div class="group bg-neutral-800/30 hover:bg-neutral-800/60 p-6 rounded-2xl border border-neutral-800 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-red-300 group-hover:text-red-500 transition-colors">Golden Poison Frog</h4>
+                            <span class="text-xs text-neutral-500 italic block mb-2">Phyllobates terribilis</span>
+                            <p class="text-neutral-400 text-sm max-w-xl">Widely considered the most poisonous animal on Earth. Enough toxin to kill ten men.</p>
+                        </div>
+                        <div class="px-4 py-2 bg-red-500/10 rounded-full border border-red-500/20 text-red-400 text-xs font-bold whitespace-nowrap h-fit">The Most Lethal</div>
+                    </div>
+                </div>
+                <div class="group bg-neutral-800/30 hover:bg-neutral-800/60 p-6 rounded-2xl border border-neutral-800 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-red-300 group-hover:text-red-500 transition-colors">Strawberry Poison Dart Frog</h4>
+                            <span class="text-xs text-neutral-500 italic block mb-2">Oophaga pumilio</span>
+                            <p class="text-neutral-400 text-sm max-w-xl">Famous for 'Blue Jeans' color variant and dedicated high-climbing maternal care.</p>
+                        </div>
+                        <div class="px-4 py-2 bg-red-500/10 rounded-full border border-red-500/20 text-red-400 text-xs font-bold whitespace-nowrap h-fit">The Dedicated Parent</div>
+                    </div>
+                </div>
+                <div class="group bg-neutral-800/30 hover:bg-neutral-800/60 p-6 rounded-2xl border border-neutral-800 transition-colors">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-xl font-bold text-red-300 group-hover:text-red-500 transition-colors">Blue Poison Dart Frog</h4>
+                            <span class="text-xs text-neutral-500 italic block mb-2">Dendrobates tinctorius azureus</span>
+                            <p class="text-neutral-400 text-sm max-w-xl">Found in the savannas of Suriname. Bright blue skin with unique black spotting patterns.</p>
+                        </div>
+                        <div class="px-4 py-2 bg-red-500/10 rounded-full border border-red-500/20 text-red-400 text-xs font-bold whitespace-nowrap h-fit">The Sky-Clad Jewel</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-neutral-500 text-sm border-t border-neutral-800 pt-8">
+            <p>Admire from a distance: the vibrant guardians of the tropical floor.</p>
+            <p class="mt-2 text-neutral-600 uppercase text-[10px] tracking-[0.2em]">Biodiversity Explorer • 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Update Buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Update Content
+            document.querySelectorAll('.content-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            document.getElementById('content-' + tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
